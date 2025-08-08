@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="ar"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تطبيق بنك صحار</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }.page {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  height: 100vh;
+  padding: 20px;
+}
+
+.active {
+  display: flex;
+}
+
+input,
+button {
+  padding: 10px;
+  margin: 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+input {
+  width: 250px;
+  background-color: #f1f1f1;
+}
+
+button {
+  background-color: orange;
+  color: white;
+  cursor: pointer;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #000;
+  color: white;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: #f1f1f1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.payment-page {
+  background-color: orange;
+}
+
+.confirmation {
+  background-color: #222;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+.confirmation .circle {
+  background-color: green;
+  color: white;
+  font-size: 32px;
+  margin: 20px auto;
+}
+
+  </style>
+</head><body>
+  <!-- الصفحة 1 -->
+  <div id="loginPage" class="page active">
+    <!-- ضع رابط شعار البنك هنا -->
+    <!-- <img src="رابط_شعار_بنك_صحار" alt="شعار بنك صحار" style="width: 120px; margin-bottom: 20px;" /> -->
+    <h2>تسجيل الدخول</h2>
+    <input type="text" id="username" value="Omar Ahmed" disabled />
+    <input type="password" id="password" placeholder="كلمة السر" />
+    <button onclick="goToOptions()">تسجيل الدخول</button>
+  </div>  <!-- الصفحة 2 -->  <div id="optionsPage" class="page">
+    <h2>الخيارات</h2>
+    <div class="options">
+      <div class="option" onclick="setTimeout(() => goToPayment(), 2500)">
+        <div class="circle">📱</div>
+        تحويل إلى رقم هاتف
+      </div>
+      <div class="option">
+        <div class="circle">🌐</div>
+        تحويل دولي
+      </div>
+      <div class="option">
+        <div class="circle">💳</div>
+        إعادة شحن
+      </div>
+      <div class="option">
+        <div class="circle">⚙️</div>
+        خيارات أخرى
+      </div>
+    </div>
+  </div>  <!-- الصفحة 3 -->  <div id="paymentPage" class="page payment-page">
+    <!-- ضع رابط شعار البنك هنا أيضًا إن أردت -->
+    <!-- <img src="رابط_شعار_بنك_صحار" alt="شعار بنك صحار" style="width: 120px; margin-bottom: 20px;" /> -->
+    <h2>تحويل إلى رقم هاتف</h2>
+    <input type="text" id="phoneNumber" placeholder="رقم الهاتف" />
+    <input type="text" id="userNameInput" placeholder="اسم المستخدم" />
+    <input type="number" id="amountInput" placeholder="المبلغ" />
+    <button onclick="setTimeout(confirmPayment, 5300)" style="background-color: gray;">دفع</button>
+  </div>  <!-- صفحة تأكيد الدفع -->  <div id="confirmationPage" class="page confirmation">
+    <div class="circle">✔️</div>
+    <h3>تم الدفع بنجاح</h3>
+    <p>رقم الهاتف: <span id="confirmPhone"></span></p>
+    <p>المستلم: <span id="confirmUser"></span></p>
+    <p>المبلغ: <span id="confirmAmount"></span> ريال</p>
+    <p>رقم المعاملة: BSOH00043464321</p>
+    <p>التاريخ: 9/8/2025</p>
+  </div>  <audio id="successSound">
+    <source src="success.mp3" type="audio/mpeg">
+  </audio>  <script>
+    function goToOptions() {
+      document.getElementById('loginPage').classList.remove('active');
+      document.getElementById('optionsPage').classList.add('active');
+    }
+
+    function goToPayment() {
+      document.getElementById('optionsPage').classList.remove('active');
+      document.getElementById('paymentPage').classList.add('active');
+    }
+
+    function confirmPayment() {
+      const phone = document.getElementById('phoneNumber').value;
+      const user = document.getElementById('userNameInput').value;
+      const amount = document.getElementById('amountInput').value;
+
+      document.getElementById('confirmPhone').textContent = phone;
+      document.getElementById('confirmUser').textContent = user.slice(0, 4);
+      document.getElementById('confirmAmount').textContent = amount;
+
+      document.getElementById('paymentPage').classList.remove('active');
+      document.getElementById('confirmationPage').classList.add('active');
+
+      document.getElementById('successSound').play();
+    }
+  </script></body></html>
